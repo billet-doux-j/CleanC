@@ -10,13 +10,11 @@
 [![Wails](https://img.shields.io/badge/Wails-v2-DF0000)](https://wails.io/)
 [![License](https://img.shields.io/badge/License-MIT-2EA043)](./LICENSE)
 
-[简体中文](#简体中文) · [English](#english) · [下载 Releases](https://github.com/billet-doux-j/CleanC/releases)
+[简体中文](#简体中文) · [下载 Releases](https://github.com/billet-doux-j/CleanC/releases)
 
 </div>
 
 ---
-
-## 简体中文
 
 ### 项目简介与核心亮点
 
@@ -102,95 +100,6 @@ wails build -clean -platform windows/amd64 -trimpath -ldflags "-s -w" -o CleanC.
 ```
 
 编译完成后，单文件可执行程序位于 `build\bin\CleanC.exe`（也可直接运行 `powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1` 执行构建与产物自动验收校验）。
-
----
-
-## English
-
-### Overview & Highlights
-
-**CleanC** is a lightweight, auditable, single-binary Windows C-drive cleaner and disk space analyzer built with **Go + Wails v2 (WebView2)**.
-
-- **Pure Single-File Executable**: Ships as a single standalone `CleanC.exe` (`< 15 MB`) with **zero external DLLs**, powered by the built-in Windows 10/11 Edge WebView2 runtime.
-- **Zero Background Resident Bloat**: Never registers startup services or system tray daemons. Closing the window cleanly cancels active child processes and exits completely.
-- **Dark Minimalist Native UX**: Crafted for Windows 10/11 with an embedded `requireAdministrator` UAC manifest, `PerMonitorV2` high-DPI scaling, and `longPathAware` support.
-- **Defense-in-Depth Safety**: Hardcoded system and personal data protection rules, symlink/junction reparse-point traversal guards, and full `.log` audit trails.
-
-### Key Features
-
-1. **First-Run Onboarding Wizard & Custom Configuration**
-   - Interactive first-launch setup wizard to customize deep-clean modules and scheduled maintenance preferences.
-   - Atomic `config.json` persistence with automatic corruption recovery and safe defaults.
-2. **Two-Tier Cleaning Engine (Safe Clean vs. Deep Clean)**
-   - **Tier 1 · Safe Clean (Zero-Risk, Checked by Default)**: Cleans User Temp (`%TEMP%`), Windows Temp (`C:\Windows\Temp`), C-drive Recycle Bin, browser caches (Chrome / Edge / Firefox — strictly excluding bookmarks, passwords, and cookies), Explorer thumbnail caches, Windows Error Reporting (WER) dumps, and legacy logs.
-   - **Tier 2 · Deep Clean (Opt-In, Explicit Confirmation Required)**: High-impact system cleanup items isolated behind clear impact explanations and a mandatory secondary confirmation dialog.
-3. **System-Level Slimming**
-   - **Windows Update & Delivery Optimization Cache**: Safely manages update services to purge residual packages under `SoftwareDistribution\Download`.
-   - **DISM WinSxS Component Store Cleanup**: Wraps official `Dism.exe /Online /Cleanup-Image /StartComponentCleanup` with timeout protection and instant cancellation.
-   - **Hibernation File (`hiberfil.sys`) Management**: Detects real-time hibernation status and file size, enabling one-click space reclamation or restoration via official `powercfg -h off/on`.
-4. **Fast Disk Space & Large File Analyzer (WizTree / SpaceSniffer Style)**
-   - High-throughput Win32 `FindFirstFileExW` directory scanner with interactive folder drill-down and proportional usage bars.
-   - Lock-free min-heap aggregation for the **Top 100 Largest Files**, supporting size-threshold filtering, one-click reveal in Windows Explorer, and whitelist-guarded deletion.
-5. **Scheduled Automatic Cleanup (Tray-Free)**
-   - Integrates natively with Windows Task Scheduler (`schtasks.exe`) to run `CleanC.exe --silent-safe-clean` on schedule and exit immediately upon completion—zero background footprint.
-
-### Safety & Anti-Misdeletion Architecture
-
-- **Hardcoded Whitelist & Reparse-Point Guard**: Enforces an immutable `safety.Guard` blocking deletion of drive roots, `C:\Windows\System32`, `SysWOW64`, `Boot`, `WinSxS` (direct file deletion blocked; official DISM only), `Program Files`, `Program Files (x86)`, personal user folders (`Documents`, `Desktop`, `Pictures`, `Videos`, `Music`, `OneDrive`, `.ssh`), and browser credentials/bookmarks/cookies. Both literal paths and resolved symlink/junction targets (`FSCTL_GET_REPARSE_POINT`) are verified before any deletion.
-- **Dual Deletion Modes**: Switch freely between **Move to Recycle Bin** and **Permanent Delete**.
-- **Graceful Locked-File Skipping**: Files locked by active processes (`Sharing Violation` / `Access Denied`) are automatically skipped and counted without interrupting the cleanup session.
-- **Traceable `.log` Audit Logs**: Every cleanup session writes structured, timestamped `.log` records under `logs/` with an in-app log viewer and quick folder access.
-
-### Screenshots
-
-#### Cleanup Dashboard
-<img width="742" height="407" alt="屏幕截图 2026-11-28 204227" src="https://github.com/user-attachments/assets/abb16442-bfbf-42a1-8b4b-ed82f6e80d54" />
-
-#### Disk Space Analyzer
-<img width="707" height="259" alt="屏幕截图 2026-11-28 204249" src="https://github.com/user-attachments/assets/2d68cb6e-0ae5-4fa0-8bdc-720a015ea491" />
-
-### Download & Build from Source
-
-#### Option 1: Download Prebuilt Binary (Recommended)
-
-1. Visit [**GitHub Releases**](https://github.com/billet-doux-j/CleanC/releases) and download the latest `CleanC.exe`.
-2. Place `CleanC.exe` in a dedicated folder (e.g., `D:\Tools\CleanC\`) and launch it with Administrator privileges.
-3. Supported CLI flags:
-   ```powershell
-   # Print application version and runtime metadata
-   .\CleanC.exe --version
-
-   # Run headless Tier-1 Safe Clean once and exit (used by Windows Task Scheduler)
-   .\CleanC.exe --silent-safe-clean
-   ```
-
-#### Option 2: Build Locally from Source
-
-**Prerequisites**:
-- Windows 10 / 11 (x64)
-- [Go](https://go.dev/dl/) `1.26+`
-- [Node.js](https://nodejs.org/) `20+`
-- [Wails v2 CLI](https://wails.io/docs/gettingstarted/installation)
-
-**Build Commands**:
-
-```powershell
-# 1. Clone the repository
-git clone https://github.com/billet-doux-j/CleanC.git
-cd CleanC
-
-# 2. Install Wails v2 CLI
-go install github.com/wailsapp/wails/v2/cmd/wails@latest
-
-# 3. Run static analysis and unit tests (optional)
-go vet ./...
-go test -count=1 ./...
-
-# 4. Build compressed production single-file executable
-wails build -clean -platform windows/amd64 -trimpath -ldflags "-s -w" -o CleanC.exe
-```
-
-The compiled single-file executable will be generated at `build\bin\CleanC.exe`.
 
 ---
 
