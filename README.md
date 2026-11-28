@@ -55,11 +55,11 @@
 
 ### 界面预览（Screenshots）
 
-> 提示：以下为界面预览占位路径，克隆或维护仓库时可将实机截图放入 `docs/` 目录对应文件名。
-
 | 分级清理仪表盘 (Dashboard) | 空间排行分析器 (Space Analyzer) |
 | :---: | :---: |
-| ![CleanC Dashboard](docs/screenshot-dashboard.png) | ![CleanC Space Analyzer](docs/screenshot-analyzer.png) |
+| ![CleanC Dashboard](<img width="707" height="259" alt="屏幕截图 2026-11-28 204249" src="https://github.com/user-attachments/assets/2d68cb6e-0ae5-4fa0-8bdc-720a015ea491" />
+) | ![CleanC Space Analyzer](<img width="742" height="407" alt="屏幕截图 2026-11-28 204227" src="https://github.com/user-attachments/assets/abb16442-bfbf-42a1-8b4b-ed82f6e80d54" />
+) |
 
 ### 下载使用与本地编译指南
 
@@ -143,8 +143,6 @@ wails build -clean -platform windows/amd64 -trimpath -ldflags "-s -w" -o CleanC.
 - **Traceable `.log` Audit Logs**: Every cleanup session writes structured, timestamped `.log` records under `logs/` with an in-app log viewer and quick folder access.
 
 ### Screenshots
-
-> Note: Reserved image placeholders below can be populated by placing actual screenshots into the `docs/` folder.
 
 | Cleanup Dashboard | Disk Space Analyzer |
 | :---: | :---: |
