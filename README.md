@@ -9,7 +9,6 @@
 [![Go](https://img.shields.io/badge/Go-1.26%2B-00ADD8?logo=go)](https://go.dev/)
 [![Wails](https://img.shields.io/badge/Wails-v2-DF0000)](https://wails.io/)
 [![License](https://img.shields.io/badge/License-MIT-2EA043)](./LICENSE)
-[![Release](https://img.shields.io/github/v/release/billet-doux-j/CleanC?include_prereleases&label=Release)](https://github.com/billet-doux-j/CleanC/releases)
 
 [简体中文](#简体中文) · [English](#english) · [下载 Releases](https://github.com/billet-doux-j/CleanC/releases)
 
