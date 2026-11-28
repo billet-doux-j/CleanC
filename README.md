@@ -55,11 +55,11 @@
 
 ### 界面预览（Screenshots）
 
-| 分级清理仪表盘 (Dashboard) | 空间排行分析器 (Space Analyzer) |
-| :---: | :---: |
-| <img width="707" height="259" alt="屏幕截图 2026-11-28 204249" src="https://github.com/user-attachments/assets/2d68cb6e-0ae5-4fa0-8bdc-720a015ea491" />
- | <img width="742" height="407" alt="屏幕截图 2026-11-28 204227" src="https://github.com/user-attachments/assets/abb16442-bfbf-42a1-8b4b-ed82f6e80d54" />
- |
+#### 空间排行分析器 (Space Analyzer)
+<img width="707" height="259" alt="屏幕截图 2026-11-28 204249" src="https://github.com/user-attachments/assets/2d68cb6e-0ae5-4fa0-8bdc-720a015ea491" />
+
+#### 分级清理仪表盘 (Dashboard)
+<img width="742" height="407" alt="屏幕截图 2026-11-28 204227" src="https://github.com/user-attachments/assets/abb16442-bfbf-42a1-8b4b-ed82f6e80d54" />
 
 ### 下载使用与本地编译指南
 
