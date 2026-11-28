@@ -1,0 +1,30 @@
+{
+  "fixed": {
+    "file_version": "{{.Info.ProductVersion}}.0",
+    "product_version": "{{.Info.ProductVersion}}.0"
+  },
+  "info": {
+    "0409": {
+      "FileVersion": "{{.Info.ProductVersion}}.0",
+      "ProductVersion": "{{.Info.ProductVersion}}",
+      "CompanyName": "{{.Info.CompanyName}}",
+      "FileDescription": "CleanC - Lightweight Windows C-Drive Cleaner & Space Analyzer",
+      "LegalCopyright": "{{.Info.Copyright}}",
+      "ProductName": "{{.Info.ProductName}}",
+      "OriginalFilename": "CleanC.exe",
+      "InternalName": "CleanC",
+      "Comments": "{{.Info.Comments}}"
+    },
+    "0804": {
+      "FileVersion": "{{.Info.ProductVersion}}.0",
+      "ProductVersion": "{{.Info.ProductVersion}}",
+      "CompanyName": "{{.Info.CompanyName}}",
+      "FileDescription": "CleanC — 轻量级 Windows C盘安全清理与空间分析工具",
+      "LegalCopyright": "{{.Info.Copyright}}",
+      "ProductName": "{{.Info.ProductName}}",
+      "OriginalFilename": "CleanC.exe",
+      "InternalName": "CleanC",
+      "Comments": "{{.Info.Comments}}"
+    }
+  }
+}

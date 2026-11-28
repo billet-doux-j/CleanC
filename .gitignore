@@ -1,0 +1,25 @@
+# 运行时产生的文件 / Runtime data, user config & audit logs
+logs/
+*.log
+config.json
+
+# 编译与打包产物 / Build & packaging artifacts
+build/bin/
+dist/
+!frontend/dist/
+frontend/dist/wailsjs/
+frontend/node_modules/
+frontend/package.json.md5
+*.exe
+*.dll
+*.syso
+*.test
+*.out
+
+# 本地便携工具链与开发环境、系统文件 / Toolchain, IDE & OS files
+.toolchain/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+PROGRESS.md

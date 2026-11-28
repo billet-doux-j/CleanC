@@ -1,0 +1,61 @@
+name: Build and Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build Windows Single-File Executable
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: 'go.mod'
+          cache: true
+
+      - name: Install Wails CLI
+        run: go install github.com/wailsapp/wails/v2/cmd/wails@latest
+
+      - name: Build single-file CleanC.exe
+        shell: pwsh
+        run: |
+          wails build -clean -platform windows/amd64 -trimpath -ldflags "-s -w" -o CleanC.exe
+          if (-not (Test-Path "build/bin/CleanC.exe")) {
+            Write-Error "Build failed: build/bin/CleanC.exe was not generated."
+            exit 1
+          }
+          $item = Get-Item "build/bin/CleanC.exe"
+          $hash = (Get-FileHash -Path $item.FullName -Algorithm SHA256).Hash
+          Write-Host ("Built CleanC.exe ({0:N2} MB) | SHA-256: {1}" -f ($item.Length / 1MB), $hash)
+
+      - name: Upload CleanC.exe workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CleanC-windows-amd64
+          path: build/bin/CleanC.exe
+          if-no-files-found: error
+
+      - name: Create GitHub Release and upload CleanC.exe
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/bin/CleanC.exe
+          generate_release_notes: true

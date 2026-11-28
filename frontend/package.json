@@ -1,0 +1,13 @@
+{
+  "name": "cleanc-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CleanC Dark Minimalist Frontend (HTML5 + Tailwind CSS + Vanilla JS)",
+  "scripts": {
+    "build": "npx tailwindcss -i ./src/input.css -o ./dist/css/main.css --minify",
+    "watch": "npx tailwindcss -i ./src/input.css -o ./dist/css/main.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

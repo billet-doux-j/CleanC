@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CleanC — Windows C盘空间分析与安全清理</title>
+  <link rel="stylesheet" href="./css/main.css" />
+</head>
+<body class="bg-canvas text-ink-primary h-screen w-screen overflow-hidden flex">
+  <!-- 左侧极简侧边导航栏 -->
+  <aside class="w-56 shrink-0 bg-surface border-r border-border flex flex-col justify-between h-full">
+    <div>
+      <!-- 品牌标识区 -->
+      <div class="px-5 pt-5 pb-4 border-b border-border flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-semantic-accent/15 border border-semantic-accent/35 flex items-center justify-center text-semantic-accent shrink-0" aria-hidden="true">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            <polyline points="7.5 4.21 12 6.81 16.5 4.21"></polyline>
+            <polyline points="7.5 19.79 7.5 14.6 3 12"></polyline>
+            <polyline points="21 12 16.5 14.6 16.5 19.79"></polyline>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="text-base font-semibold tracking-tight text-ink-primary">CleanC</span>
+            <span id="sidebar-version" class="text-[11px] font-mono px-1.5 py-0.5 rounded bg-canvas border border-border text-ink-muted">v1.0.0</span>
+          </div>
+          <p class="text-xs text-ink-muted truncate">C 盘安全清理与空间分析</p>
+        </div>
+      </div>
+
+      <!-- 主导航菜单 -->
+      <nav class="p-3 space-y-1" aria-label="主功能导航">
+        <button
+          type="button"
+          data-nav-tab="cleaner"
+          class="nav-tab-btn focus-ring w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors duration-150 cursor-pointer"
+          aria-current="page"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+          <span>分级安全清理</span>
+        </button>
+
+        <button
+          type="button"
+          data-nav-tab="analyzer"
+          class="nav-tab-btn focus-ring w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors duration-150 cursor-pointer"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+            <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+            <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+          </svg>
+          <span>大文件与空间分析</span>
+        </button>
+
+        <button
+          type="button"
+          data-nav-tab="settings"
+          class="nav-tab-btn focus-ring w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors duration-150 cursor-pointer"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>系统设置</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- 侧边栏底部：C 盘迷你概览卡 + 零驻留安全声明 -->
+    <div class="p-3.5 border-t border-border space-y-3">
+      <div class="rounded-lg bg-canvas border border-border p-3">
+        <div class="flex items-center justify-between text-xs mb-1.5">
+          <span class="font-medium text-ink-primary">本地磁盘 (C:)</span>
+          <span id="sidebar-drive-pct" class="font-mono text-ink-muted">--%</span>
+        </div>
+        <div class="w-full h-1.5 bg-[#21262D] rounded-full overflow-hidden">
+          <div id="sidebar-drive-bar" class="h-full bg-semantic-accent rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <p id="sidebar-drive-caption" class="text-[11px] text-ink-muted mt-1.5 truncate">正在读取空间信息...</p>
+      </div>
+
+      <div class="flex items-center justify-between px-1 text-[11px] text-ink-muted">
+        <span>白名单引擎已就绪</span>
+        <button
+          id="btn-quick-open-logs"
+          type="button"
+          class="focus-ring text-ink-muted hover:text-ink-primary underline underline-offset-2 cursor-pointer transition-colors"
+          title="在资源管理器中打开清理审计日志目录"
+        >
+          清理日志
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 右侧主工作区 -->
+  <div class="flex-1 flex flex-col min-w-0 h-full bg-canvas">
+    <!-- 顶部状态与上下文栏 -->
+    <header class="h-14 shrink-0 px-6 border-b border-border bg-surface/60 flex items-center justify-between gap-4">
+      <div class="min-w-0">
+        <h1 id="header-page-title" class="text-base font-semibold text-ink-primary truncate">分级安全清理</h1>
+      </div>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <!-- 当前删除模式状态指示 -->
+        <button
+          id="header-delete-mode-pill"
+          type="button"
+          class="focus-ring inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-canvas border border-border text-ink-muted hover:text-ink-primary hover:border-[#484F58] transition-colors cursor-pointer"
+          title="点击前往设置切换默认删除模式"
+        >
+          <span id="header-delete-mode-dot" class="w-1.5 h-1.5 rounded-full bg-semantic-accent"></span>
+          <span id="header-delete-mode-text">删除模式: 直接彻底删除</span>
+        </button>
+
+        <!-- 管理员权限徽章 -->
+        <div
+          id="header-admin-badge"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border border-border bg-canvas text-ink-muted"
+        >
+          <span>检测权限中...</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 多视图切换容器 -->
+    <main class="flex-1 overflow-y-auto p-6">
+      <!-- 视图 1：分级安全清理（Task 3.2 实现具体仪表盘与分类树交互） -->
+      <section id="view-cleaner" data-view-panel="cleaner" class="max-w-5xl mx-auto">
+        <div id="cleaner-view-root" class="bg-surface border border-border rounded-xl p-8">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-lg bg-semantic-safe/15 border border-semantic-safe/30 flex items-center justify-center text-semantic-safe shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </div>
+            <div class="space-y-1.5">
+              <h2 class="text-base font-semibold text-ink-primary">分级清理主工作台容器已就绪</h2>
+              <p class="text-sm text-ink-muted">
+                主布局壳层、首次启动引导弹窗与【系统设置】面板已在 Task 3.1 完成构建；C 盘容量可视化仪表盘、两级分类树状勾选与实时清理进度流将在 <code>Task 3.2</code> 挂载至此处。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 视图 2：C 盘大文件与目录空间分析（Task 3.3 实现目录占比钻取与 Top 100 排行） -->
+      <section id="view-analyzer" data-view-panel="analyzer" class="max-w-5xl mx-auto hidden">
+        <div id="analyzer-view-root" class="bg-surface border border-border rounded-xl p-8">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-lg bg-semantic-accent/15 border border-semantic-accent/30 flex items-center justify-center text-semantic-accent shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+                <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+                <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+              </svg>
+            </div>
+            <div class="space-y-1.5">
+              <h2 class="text-base font-semibold text-ink-primary">C 盘目录树与大文件空间分析容器已就绪</h2>
+              <p class="text-sm text-ink-muted">
+                高速目录占比下钻视图、Top 100 大文件多阈值筛选（&gt;100MB / &gt;500MB / &gt;1GB）及资源管理器定位操作将在 <code>Task 3.3</code> 挂载至此处。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 视图 3：系统设置面板（Task 3.1 完整实现） -->
+      <section id="view-settings" data-view-panel="settings" class="max-w-4xl mx-auto hidden">
+        <div id="settings-view-root"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 首次启动引导向导弹窗（First-Run Onboarding Modal） -->
+  <div
+    id="onboarding-modal"
+    class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="onboarding-title"
+  >
+    <div id="onboarding-dialog-box" class="bg-surface border border-border rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- 动态由 onboarding.js 渲染 -->
+    </div>
+  </div>
+
+  <!-- 二次确认通用模态框（供休眠开关、深度清理与大文件删除共用） -->
+  <div
+    id="confirm-modal"
+    class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="confirm-modal-title"
+  >
+    <div id="confirm-dialog-box" class="bg-surface border border-border rounded-xl max-w-md w-full p-6 shadow-2xl">
+    </div>
+  </div>
+
+  <!-- 清理审计日志列表与内嵌阅读器模态框 -->
+  <div
+    id="logs-modal"
+    class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="logs-modal-title"
+  >
+    <div id="logs-dialog-box" class="bg-surface border border-border rounded-2xl max-w-4xl w-full h-[78vh] flex flex-col shadow-2xl overflow-hidden">
+    </div>
+  </div>
+
+  <!-- 右下角非打扰式轻量通知区 -->
+  <div
+    id="toast-container"
+    class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none"
+    aria-live="polite"
+  ></div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
